@@ -327,25 +327,23 @@ function awabbre --description='Context-aware argument abbreviations manager'
                     set --function -- regex_initials --regex
             end
             ## Positional
+            # appropriate number of arguments. Not using `argparse` so that `--help can have as many arguments as it wants` and better formatted output
+            if ! _awabbre_internal_verify-arg_more-args 2 {$argv}
+                _awabbre_internal_dependencies_revert-paths
+                return 7
+            end
+            # Name arguments
+            set --function -- initial_args {$argv[1..-3]}
+            set --function -- subcommand {$argv[-2]}
+            set --function -- expansion {$argv[-1]}
+            # compatible subcommand name: must be a single token
             begin
-                # appropriate number of arguments. Not using `argparse` so that `--help can have as many arguments as it wants` and better formatted output
-                if ! _awabbre_internal_verify-arg_more-args 2 {$argv}
+                if _awabbre_internal_verify-arg_subcommand-contains ' ' || _awabbre_internal_verify-arg_subcommand-contains \n
+                    $print incompatible (format text italics 'Sub-Command'): (format background red --bright {$subcommand}) >&2
+                    $print The (format text italics 'Sub-Command') 'must be a single token.' >&2
+                    $print 'That is, it cannot contain spaces or newline characters—those are used for separating tokens.' >&2
                     _awabbre_internal_dependencies_revert-paths
-                    return 7
-                end
-                # Name arguments
-                set --function -- initial_args {$argv[1..-3]}
-                set --function -- subcommand {$argv[-2]}
-                set --function -- expansion {$argv[-1]}
-                # compatible subcommand name: must be a single token
-                begin
-                    if _awabbre_internal_verify-arg_subcommand-contains ' ' || _awabbre_internal_verify-arg_subcommand-contains \n
-                        $print incompatible (format text italics 'Sub-Command'): (format background red --bright {$subcommand}) >&2
-                        $print The (format text italics 'Sub-Command') 'must be a single token.' >&2
-                        $print 'That is, it cannot contain spaces or newline characters—those are used for separating tokens.' >&2
-                        _awabbre_internal_dependencies_revert-paths
-                        return 8
-                    end
+                    return 8
                 end
             end
 
