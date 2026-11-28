@@ -351,19 +351,6 @@ function awabbre --description='Context-aware argument abbreviations manager'
 
             # main operation
             begin
-                set --local -- regex_str =
-                set --query --function -- regex_initials &&
-                    set --local -- regex_str r
-
-                set --local -- escaped_bases (string escape --style=script --no-quoted -- {$_flag_base})
-                set --local -- escaped_arguments (string escape --style=script --no-quoted -- {$initial_args} {$subcommand})
-
-                # name compatible hash; specific to the combination
-                set --function -- identifier {$identifier_prefix}{$regex_str}:(
-                    string escape --style=var -- " $escaped_bases  $escaped_arguments" # separate escaped lists with consequent unescaped spaces. It cannot be part of a token since the second space would always have `\` prefixed to it.
-                )
-            end
-            begin
                 _awabbre_internal_default-prefix
                 set --query --local _flag_unprefix ||
                     set --local -- tolerate_prefixes --command={$awabbre_prefix}
@@ -375,6 +362,8 @@ function awabbre --description='Context-aware argument abbreviations manager'
                     test -n "$_flag_set_cursor" &&
                         set -- cursor_equals '='
                 end
+
+                set --function -- identifier (_awabbre_internal_identifier-data_calculate)
 
                 set --local -- escaped_nonidentifier_arguments (
                     string escape --style=script -- \
