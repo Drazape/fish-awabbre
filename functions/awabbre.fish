@@ -379,18 +379,18 @@ function awabbre --description='Context-aware argument abbreviations manager'
                 set --local -- escaped_nonidentifier_arguments (
                     string escape --style=script -- \
                         --regex={$_flag_regex} {$_flag_expander} "$cursor_flag""$cursor_equals"{$_flag_set_cursor} {$_flag_unprefix} {$_flag_regard_flags} -- {$expansion})
-                set --local -- common_flags \
-                    --add \
+                set --local -- raw_args \
                     --description={$internal_description_prefix}"$escaped_nonidentifier_arguments" \
                     --command={$_flag_base} \
                     {$tolerate_prefixes} \
                     --function={$identifier} \
                     {$set_cursor}
                 if set --query --local -- regex_subcommand
-                    abbr {$common_flags} --regex="$subcommand" -- {$identifier}
+                    set --append -- raw_args --regex="$subcommand" -- {$identifier}
                 else
-                    abbr {$common_flags} -- "$subcommand"
+                    set --append -- raw_args -- "$subcommand"
                 end
+                abbr --add {$raw_args}
             end
             if set --query --local -- _flag_set_cursor
                 set --function -- explicit_cursor_value {$_flag_set_cursor}
