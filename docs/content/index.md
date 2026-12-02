@@ -19,7 +19,7 @@ description: Home Page
 ---- As per the [Google Documentation Style Guide](https://developers.google.com/style/accessibility#general-dos-and-donts), the information should convey the full meaning without any use of “puntuation marks” (the Right Arrow symbol)
 -->
 
-A Fish abstraction to create context-aware abbreviations (awabbres), and packages made to cleanly integrate into existing command-line workflows.
+A Fish federated abstraction to create and distribute context-aware abbreviations (awabbres)—ones made to cleanly integrate into existing command-line workflows.
 
 ## Purpose
 This is a 3rd-party solution to the problems likewise faced by the developer:  
@@ -67,6 +67,7 @@ This program is designed carefully to tackle these issues; for that, it does the
 	- Add features and conveniences exclusive to fish-awabbre
 - Make management and debugging of such abbreviations easier with different sub-commands
 - Make abbreviations more extendable and abstractions with a Software Development Kit
+- Distribute these awabbres in a federated architecture, allowing parts from multiple sources to cooperate
 
 ## Documentation
 | Section | Summary |

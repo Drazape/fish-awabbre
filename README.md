@@ -15,9 +15,11 @@
 -->
 
 # Purpose
-Simplify creating context-aware abbreviations (awabbres)[^simplification], and allow a clean integration into existing command-line workflows.
+- Creation and distribution of context-aware abbreviations (awabbres)
+- A federated ecosystem around awabbres with multiple compatible sources and replaceable parts
+- inter-unaware layers of abstractions to ease abbreviation creation
+- Official repository: clean integration into existing command-line workflows
 
-[^simplification]: You can easily abbreviate base-commands, but there is no straight-forward way to do the same with arguments. After the initial development, a GitHub [discussion](https://github.com/fish-shell/fish-shell/discussions/11682) & [Issue](https://github.com/fish-shell/fish-shell/issues/11944) in the Fish repository was discovered that comes up with this exact problem
 
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
