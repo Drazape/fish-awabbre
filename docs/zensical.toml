@@ -120,6 +120,10 @@ tabbed = { alternate_style = true, combine_header_slug = true, }
 tasklist.custom_checkbox = true
 tilde = {}
 
+[project.plugins]
+llmstext = {}
+meta-descriptions = {}
+
 [[project.theme.palette]]
 media = "(prefers-color-scheme: dark)"
 scheme = "slate"
