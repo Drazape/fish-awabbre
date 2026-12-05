@@ -327,42 +327,27 @@ function awabbre --description='Context-aware argument abbreviations manager'
                     set --function -- regex_initials --regex
             end
             ## Positional
+            # appropriate number of arguments. Not using `argparse` so that `--help can have as many arguments as it wants` and better formatted output
+            if ! _awabbre_internal_verify-arg_more-args 2 {$argv}
+                _awabbre_internal_dependencies_revert-paths
+                return 7
+            end
+            # Name arguments
+            set --function -- initial_args {$argv[1..-3]}
+            set --function -- subcommand {$argv[-2]}
+            set --function -- expansion {$argv[-1]}
+            # compatible subcommand name: must be a single token
             begin
-                # appropriate number of arguments. Not using `argparse` so that `--help can have as many arguments as it wants` and better formatted output
-                if ! _awabbre_internal_verify-arg_more-args 2 {$argv}
+                if _awabbre_internal_verify-arg_subcommand-contains ' ' || _awabbre_internal_verify-arg_subcommand-contains \n
+                    $print incompatible (format text italics 'Sub-Command'): (format background red --bright {$subcommand}) >&2
+                    $print The (format text italics 'Sub-Command') 'must be a single token.' >&2
+                    $print 'That is, it cannot contain spaces or newline characters—those are used for separating tokens.' >&2
                     _awabbre_internal_dependencies_revert-paths
-                    return 7
-                end
-                # Name arguments
-                set --function -- initial_args {$argv[1..-3]}
-                set --function -- subcommand {$argv[-2]}
-                set --function -- expansion {$argv[-1]}
-                # compatible subcommand name: must be a single token
-                begin
-                    if _awabbre_internal_verify-arg_subcommand-contains ' ' || _awabbre_internal_verify-arg_subcommand-contains \n
-                        $print incompatible (format text italics 'Sub-Command'): (format background red --bright {$subcommand}) >&2
-                        $print The (format text italics 'Sub-Command') 'must be a single token.' >&2
-                        $print 'That is, it cannot contain spaces or newline characters—those are used for separating tokens.' >&2
-                        _awabbre_internal_dependencies_revert-paths
-                        return 8
-                    end
+                    return 8
                 end
             end
 
             # main operation
-            begin
-                set --local -- regex_str =
-                set --query --function -- regex_initials &&
-                    set --local -- regex_str r
-
-                set --local -- escaped_bases (string escape --style=script --no-quoted -- {$_flag_base})
-                set --local -- escaped_arguments (string escape --style=script --no-quoted -- {$initial_args} {$subcommand})
-
-                # name compatible hash; specific to the combination
-                set --function -- identifier {$identifier_prefix}{$regex_str}:(
-                    string escape --style=var -- " $escaped_bases  $escaped_arguments" # separate escaped lists with consequent unescaped spaces. It cannot be part of a token since the second space would always have `\` prefixed to it.
-                )
-            end
             begin
                 _awabbre_internal_default-prefix
                 set --query --local _flag_unprefix ||
@@ -376,21 +361,23 @@ function awabbre --description='Context-aware argument abbreviations manager'
                         set -- cursor_equals '='
                 end
 
+                set --function -- identifier (_awabbre_internal_identifier-data_calculate)
+
                 set --local -- escaped_nonidentifier_arguments (
                     string escape --style=script -- \
                         --regex={$_flag_regex} {$_flag_expander} "$cursor_flag""$cursor_equals"{$_flag_set_cursor} {$_flag_unprefix} {$_flag_regard_flags} -- {$expansion})
-                set --local -- common_flags \
-                    --add \
+                set --local -- raw_args \
                     --description={$internal_description_prefix}"$escaped_nonidentifier_arguments" \
                     --command={$_flag_base} \
                     {$tolerate_prefixes} \
                     --function={$identifier} \
                     {$set_cursor}
                 if set --query --local -- regex_subcommand
-                    abbr {$common_flags} --regex="$subcommand" -- {$identifier}
+                    set --append -- raw_args --regex="$subcommand" -- {$identifier}
                 else
-                    abbr {$common_flags} -- "$subcommand"
+                    set --append -- raw_args -- "$subcommand"
                 end
+                abbr --add {$raw_args}
             end
             if set --query --local -- _flag_set_cursor
                 set --function -- explicit_cursor_value {$_flag_set_cursor}
