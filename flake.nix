@@ -32,7 +32,10 @@
 				treefmt.config = {
 					projectRootFile = "flake.nix";
 					programs = {
-						alejandra.enable = true; # nix
+						# nix
+						alejandra.enable = true;
+						statix.enable = true;
+						# fish
 						fish_indent.enable = true; # fish
 					};
 				};
