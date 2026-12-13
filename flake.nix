@@ -33,11 +33,12 @@
 					projectRootFile = "flake.nix";
 					programs = {
 						# nix
-						alejandra.enable = true;
-						statix.enable = true;
-						deadnix.enable = true;
+						alejandra.enable = true; # formatting
+						statix.enable = true; # lint
+						deadnix.enable = true; # deadcode
+						flake-edit.enable = true; # autofollow
 						# fish
-						fish_indent.enable = true; # fish
+						fish_indent.enable = true;
 					};
 				};
 				packages = let pkgName = "fish-awabbre"; in {
