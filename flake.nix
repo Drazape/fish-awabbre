@@ -54,15 +54,17 @@
 			}: {
 				treefmt.config = {
 					projectRootFile = "flake.nix";
-					programs = {
-						# nix
-						alejandra.enable = true; # formatting
-						statix.enable = true; # lint
-						deadnix.enable = true; # deadcode
-						flake-edit.enable = true; # autofollow
-						# fish
-						fish_indent.enable = true;
-					};
+					programs = lib.attrsets.genAttrs
+						[
+							# Nix
+							"alejandra" # formatting
+							"statix" # lint
+							"deadnix" # deadcode
+							"flake-edit" # autofollow
+							# Fish
+							"fish_indent"
+						]
+						(_formatter: { enable = true; });
 				};
 				packages = let
 					pkgName = "fish-awabbre";
