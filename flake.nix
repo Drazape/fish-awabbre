@@ -3,6 +3,10 @@
 
 	inputs = {
 		flake-parts = { type="github"; owner="hercules-ci"; repo="flake-parts"; };
+		treefmt-nix = {
+			type="github"; owner="numtide"; repo="treefmt-nix";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
 		nixpkgs = { type="github"; owner="NixOS"; repo="nixpkgs"; ref="nixpkgs-unstable"; };
 		fish-helpText = {
 			type="github"; owner="Drazape"; repo="fish-helpText";
@@ -23,7 +27,15 @@
 	outputs = inputs@{ flake-parts, ... }:
 		flake-parts.lib.mkFlake { inherit inputs; } {
 			systems = [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" "x86_64-darwin" ];
+			imports = [ inputs.treefmt-nix.flakeModule ];
 			perSystem = { self', inputs', pkgs, lib, system, ... }: {
+				treefmt.config = {
+					projectRootFile = "flake.nix";
+					programs = {
+						alejandra.enable = true; # nix
+						fish_indent.enable = true; # fish
+					};
+				};
 				packages = let pkgName = "fish-awabbre"; in {
 					default = self'.packages.${pkgName};
 					${pkgName} = pkgs.stdenvNoCC.mkDerivation {
