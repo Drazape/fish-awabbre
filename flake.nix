@@ -35,6 +35,7 @@
 						# nix
 						alejandra.enable = true;
 						statix.enable = true;
+						deadnix.enable = true;
 						# fish
 						fish_indent.enable = true; # fish
 					};
