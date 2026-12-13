@@ -67,8 +67,8 @@
 				packages = let
 					pkgName = "fish-awabbre";
 				in {
-					default = self'.packages.${pkgName};
-					${pkgName} =
+					${pkgName} = self'.packages.default;
+					default =
 						pkgs.stdenvNoCC.mkDerivation {
 							name = pkgName;
 							inherit system;
