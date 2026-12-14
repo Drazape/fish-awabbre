@@ -54,7 +54,8 @@
 			}: {
 				treefmt.config = {
 					projectRootFile = "flake.nix";
-					programs = lib.attrsets.genAttrs
+					programs =
+						lib.attrsets.genAttrs
 						[
 							# Nix
 							"alejandra" # formatting
@@ -64,7 +65,7 @@
 							# Fish
 							"fish_indent"
 						]
-						(_formatter: { enable = true; });
+						(_formatter: {enable = true;});
 				};
 				packages = let
 					pkgName = "fish-awabbre";
