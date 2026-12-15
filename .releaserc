@@ -1,4 +1,5 @@
 {
+  "branches": ["production"],
   "plugins": ["@semantic-release/commit-analyzer"],
   "success": {
     "path": "@semantic-release/github",
