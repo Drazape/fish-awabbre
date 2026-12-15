@@ -1,6 +1,6 @@
 # REF: https://docs.github.com/en/code-security/tutorials/secure-your-dependencies/automate-dependabot-with-actions#enabling-automerge-on-a-pull-request
 
-name: auto-merge Dependabot into `develop`
+name: auto-merge Dependabot into `main`
 on: pull_request
 
 permissions:
