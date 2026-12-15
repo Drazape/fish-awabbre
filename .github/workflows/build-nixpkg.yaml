@@ -6,8 +6,8 @@ on:
     branches-ignore:
       - 'gh-pages'
       # already performed on protected branch
-      - develop
-      - main # ran as a job during release
+      - main
+      - production # ran as a job during release
   pull_request:
 
 permissions:
