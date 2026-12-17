@@ -25,11 +25,11 @@ function _awabbre-pkgs_lazybind_load --description='Load packages based on BaseÂ
 
     set --local -- pkglist_varname _awabbre_pkgs_command_(string escape --style=var -- {$base_command})
     if set --query -- {$pkglist_varname}
-        _awabbre_internal_dependencies_load-plugins # preload dependencies for upcoming `awabbre` calls from the package
+        set --local -- fish_function_path {$fish_function_path}
+        _awabbre_internal_load-deps # preload dependencies for upcoming `awabbre` calls from the package
         for pkg in {$$pkglist_varname}
             _awabbre-pkgs_register {$pkg} &&
                 deps_loaded_from_helper= $pkg
         end
-        _awabbre_internal_dependencies_revert-paths
     end
 end
