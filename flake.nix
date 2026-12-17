@@ -20,19 +20,10 @@
 			repo = "nixpkgs";
 			ref = "nixos-unstable";
 		};
-		fish-helpText = {
+		fish-decorate = {
 			type = "github";
 			owner = "Drazape";
-			repo = "fish-helpText";
-			inputs = {
-				nixpkgs.follows = "nixpkgs";
-				flake-parts.follows = "flake-parts";
-			};
-		};
-		fish-format = {
-			type = "github";
-			owner = "Drazape";
-			repo = "fish-format";
+			repo = "fish-decorate";
 			inputs = {
 				nixpkgs.follows = "nixpkgs";
 				flake-parts.follows = "flake-parts";
@@ -80,9 +71,9 @@
 							fixupPhase = ''
                 loader=$out/share/fish/vendor_functions.d/_awabbre_internal_dependencies_load-plugins.fish
                 substituteInPlace $loader --replace-fail \
-                	PATHS-TO-DEPENDENCY-FUNCTIONS '{${inputs'.fish-helpText.packages.default},${inputs'.fish-format.packages.default}}/share/fish/vendor_functions.d'
+                	PATHS-TO-DEPENDENCY-FUNCTIONS '${inputs'.fish-decorate.packages.default}/share/fish/vendor_functions.d'
                 substituteInPlace $loader --replace-fail \
-                	'/dev/null # shell-startup directories' ${inputs'.fish-format.packages.default}/share/fish/vendor_conf.d
+                	'/dev/null # shell-startup directories' ${inputs'.fish-decorate.packages.default}/share/fish/vendor_conf.d
               '';
 
 							meta = {
