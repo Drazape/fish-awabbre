@@ -15,16 +15,9 @@ jobs:
       contents: write
       pull-requests: write
 
-  docs:
-    uses: $/.github/workflows/docs.yaml
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-
   tag:
     name: Tag Version
-    needs: [build, docs]
+    needs: [build]
     runs-on: ubuntu-latest
     permissions:
       contents: write
