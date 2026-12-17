@@ -1,6 +1,6 @@
 {
   "nodes": {
-    "fish-format": {
+    "fish-decorate": {
       "inputs": {
         "flake-parts": [
           "flake-parts"
@@ -10,39 +10,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1797341122,
-        "narHash": "sha256-0TvLjrBq61myRdslRapP/c/7oAJObeuhHuhjaR/UGkg=",
+        "lastModified": 1797499539,
+        "narHash": "sha256-64zRoi/6foIJP4rMkuXBYJ8ExtWSXzTAbF7qqKTAck4=",
         "owner": "Drazape",
-        "repo": "fish-format",
-        "rev": "562e6285922b3027ea345be65da979a9812960bd",
+        "repo": "fish-decorate",
+        "rev": "91dc4c8fe5ba45242168864f0797376f5e798570",
         "type": "github"
       },
       "original": {
         "owner": "Drazape",
-        "repo": "fish-format",
-        "type": "github"
-      }
-    },
-    "fish-helpText": {
-      "inputs": {
-        "flake-parts": [
-          "flake-parts"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797340874,
-        "narHash": "sha256-YMtDddDGPjX6QjC1tj70Oju2v1egwQo5OX4xYp2rIaQ=",
-        "owner": "Drazape",
-        "repo": "fish-helpText",
-        "rev": "106d769e147db1cdefee36f0fff6538e4c4913b0",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Drazape",
-        "repo": "fish-helpText",
+        "repo": "fish-decorate",
         "type": "github"
       }
     },
@@ -84,8 +61,7 @@
     },
     "root": {
       "inputs": {
-        "fish-format": "fish-format",
-        "fish-helpText": "fish-helpText",
+        "fish-decorate": "fish-decorate",
         "flake-parts": "flake-parts",
         "nixpkgs": "nixpkgs",
         "treefmt-nix": "treefmt-nix"
