@@ -4,8 +4,6 @@ on:
   workflow_call:
   push:
     branches-ignore:
-      # check already performed on protected branch
-      - main
       - production # ran as a job during release
   pull_request:
 
