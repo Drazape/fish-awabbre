@@ -58,3 +58,4 @@ awabbre's
 awabbreviated
 flakily
 distro
+GitLab
