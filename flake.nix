@@ -69,7 +69,7 @@
 							src = ./.;
 							installPhase = ''${lib.meta.getExe pkgs.fish} --no-config --private -- ${./install.fish} ${./.}'';
 							fixupPhase = ''
-                loader=$out/share/fish/vendor_functions.d/_awabbre_internal_dependencies_load-plugins.fish
+                loader=$out/share/fish/vendor_functions.d/_awabbre_internal_load-deps.fish
                 substituteInPlace $loader --replace-fail \
                 	PATHS-TO-DEPENDENCY-FUNCTIONS '${inputs'.fish-decorate.packages.default}/share/fish/vendor_functions.d'
                 substituteInPlace $loader --replace-fail \
