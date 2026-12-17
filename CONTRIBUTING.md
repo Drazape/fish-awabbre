@@ -3,9 +3,7 @@ Contribution to the primary codebase doesn't have any special instructions.
 The [user documentation](https://drazape.github.io/fish-awabbre/ "The documentation for both the users and distributors") is available to learn how to make and contributing packages
 
 # Git Branching
-The `develop` bookmark is used for the following purposes:
-- Basing commits upon, downstream
-- Pushing revisions to, upstream
+This repository uses the [GitLab flow](https://about.gitlab.com/topics/version-control/what-is-gitlab-flow/ "official article").
 
 # Nix Development Environment
 The project uses [fish-nixenv](https://github.com/Drazape/fish-nixenv "GitHub Repository: Create Nix developments environments for Fish projects compatible with Direnv") for compatibility with Direnv.
