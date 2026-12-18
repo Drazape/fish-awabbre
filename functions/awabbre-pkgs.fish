@@ -15,7 +15,7 @@ function awabbre-pkgs --description='Package repository helper'
             set --local -- escaped_masked_commands (string escape --style=script -- {$subcommand_args})
             bind space expand-abbr '_awabbre-pkgs_lazybind_load '"$escaped_masked_commands"
         case \*
-            _awabbre_internal_dependencies_load-plugins # load `format`
+            _awabbre_internal_load-deps # load `format`
             set --local -- print echo -- (format text dim (status function)(format text color white ':'))
 
             # print error

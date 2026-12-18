@@ -1,5 +1,5 @@
-function awabbre --description='Context-aware argument abbreviations manager'
-    _awabbre_internal_dependencies_load-plugins
+function awabbre --description='Context-aware argument abbreviations manager' --inherit-variable=fish_function_path
+    _awabbre_internal_load-deps
     begin
         set --local -- output_name (format text dim (status current-function))
         set --function -- argparse{,} --name={$output_name}
@@ -23,7 +23,6 @@ function awabbre --description='Context-aware argument abbreviations manager'
                 'erase | '{$erase_description}
             } \
             --flag='help:h | Display the reference manual for the current sub-command'
-        _awabbre_internal_dependencies_revert-paths
         return
     end
 
@@ -57,7 +56,6 @@ function awabbre --description='Context-aware argument abbreviations manager'
                     '0/unprefix&' \
                     's/regard-flags&' \
                     -- {$subcommand_args}
-                _awabbre_internal_dependencies_revert-paths
                 return 1
             end
             if set --query --local -- _flag_help
@@ -75,7 +73,6 @@ function awabbre --description='Context-aware argument abbreviations manager'
                                 'regex:r | Only awabbres matching command-line arguments with Regex',
                                 'expander:e | Only awabbres using a function\'s output as the Expansion'
                             }
-                _awabbre_internal_dependencies_revert-paths
                 return
             end
             set --query --local -- _flag_regex &&
@@ -169,7 +166,6 @@ function awabbre --description='Context-aware argument abbreviations manager'
                 help-text --link=_awabbre_internal_helpText-linker {$show_description} \
                     --positional='+Identifier | Identifier of abbr to show details for' \
                     --flag='escape:e | Print definition as if on the command-line'
-                _awabbre_internal_dependencies_revert-paths
                 return
             end
 
@@ -178,10 +174,8 @@ function awabbre --description='Context-aware argument abbreviations manager'
             if test (count {$argv}) -eq 0
                 set --function -- identifiers_to_show {$identifiers}
             else
-                if ! _awabbre_internal_verify-arg_identifier-existence {$argv}
-                    _awabbre_internal_dependencies_revert-paths
+                _awabbre_internal_verify-arg_identifier-existence {$argv} ||
                     return 2
-                end
                 set --function -- identifiers_to_show {$argv}
             end
             for identifier in {$identifiers_to_show}
@@ -226,19 +220,14 @@ function awabbre --description='Context-aware argument abbreviations manager'
             $argparse 'h/help&' -- {$subcommand_args}
             if set --query --local -- _flag_help
                 help-text --link=_awabbre_internal_helpText-linker {$erase_description} --positional='+Identifier | the identity of the awabbre to erase'
-                _awabbre_internal_dependencies_revert-paths
                 return
             end
 
             _awabbre_internal_identifier-data_gather-list commands
-            if ! _awabbre_internal_verify-arg_more-args 1 {$subcommand_args}
-                _awabbre_internal_dependencies_revert-paths
+            _awabbre_internal_verify-arg_more-args 1 {$subcommand_args} ||
                 return 3
-            end
-            if ! _awabbre_internal_verify-arg_identifier-existence {$subcommand_args}
-                _awabbre_internal_dependencies_revert-paths
+            _awabbre_internal_verify-arg_identifier-existence {$subcommand_args} ||
                 return 4
-            end
 
             # main operation
             ## erase depending on type
@@ -275,7 +264,6 @@ function awabbre --description='Context-aware argument abbreviations manager'
                     0/unprefix \
                     s/regard-flags \
                     -- {$subcommand_args}
-                _awabbre_internal_dependencies_revert-paths
                 return 5
             end
             ### Help
@@ -294,7 +282,6 @@ function awabbre --description='Context-aware argument abbreviations manager'
                         'regex:r | Match command-line arguments with Regex',
                         'expander:e | Use the output of a command as the Expansion'
                     }
-                _awabbre_internal_dependencies_revert-paths
                 return
             end
             if ! set --query --local -- _flag_base
@@ -308,7 +295,6 @@ function awabbre --description='Context-aware argument abbreviations manager'
                 set --local -- recommended_command (status current-function)' add --help'
                 $print Run (format background black --bright {$recommended_command}) 'to reference the' (format text italics 'Base') 'option.' >&2
                 commandline --current-buffer -- {$recommended_command}
-                _awabbre_internal_dependencies_revert-paths
                 return 6
             end
             ### Set Cursor
@@ -329,10 +315,8 @@ function awabbre --description='Context-aware argument abbreviations manager'
             ## Positional
             begin
                 # appropriate number of arguments. Not using `argparse` so that `--help can have as many arguments as it wants` and better formatted output
-                if ! _awabbre_internal_verify-arg_more-args 2 {$argv}
-                    _awabbre_internal_dependencies_revert-paths
+                _awabbre_internal_verify-arg_more-args 2 {$argv} ||
                     return 7
-                end
                 # Name arguments
                 set --function -- initial_args {$argv[1..-3]}
                 set --function -- subcommand {$argv[-2]}
@@ -343,7 +327,6 @@ function awabbre --description='Context-aware argument abbreviations manager'
                         $print incompatible (format text italics 'Sub-Command'): (format background red --bright {$subcommand}) >&2
                         $print The (format text italics 'Sub-Command') 'must be a single token.' >&2
                         $print 'That is, it cannot contain spaces or newline characters—those are used for separating tokens.' >&2
-                        _awabbre_internal_dependencies_revert-paths
                         return 8
                     end
                 end
@@ -411,8 +394,6 @@ function awabbre --description='Context-aware argument abbreviations manager'
             set --local -- recommended_command (status current-function)' --help'
             $print Run (format background black --bright {$recommended_command}) 'to reference the available sub-commands.' >&2
             commandline --current-buffer -- {$recommended_command}
-            _awabbre_internal_dependencies_revert-paths
             return 9
     end
-    _awabbre_internal_dependencies_revert-paths
 end
