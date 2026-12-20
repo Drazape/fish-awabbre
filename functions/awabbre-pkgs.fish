@@ -2,13 +2,15 @@ function awabbre-pkgs --description='Package repository helper'
     set --local -- subcommand_args {$argv[2..]}
     switch {$argv[1]}
         case select
+            _awabbre_internal_dependencies_load-plugins # preloading for all upcoming `awabbre` invocations
             test (count {$subcommand_args}) -eq 0 &&
-                emit awabbre-pkgs
+                deps_loaded_from_helper= emit awabbre-pkgs
             for repo_func in (functions --all | string match --entire --regex -- ^_awabbre_pkg_"$(string join -- _ {$subcommand_args})")
                 _awabbre-pkgs_register {$repo_func}
                 test {$status} -lt 2 &&
-                    $repo_func
+                    deps_loaded_from_helper= $repo_func
             end
+            _awabbre_internal_dependencies_revert-paths
         case lazybind
             _awabbre_internal_default-prefix
 
@@ -36,7 +38,6 @@ function awabbre-pkgs --description='Package repository helper'
             set --local -- recommended_command (status current-function)\ {$subcommand_suggestion}
             $print (format text color yellow 'TIP:') run (format background black --bright {$recommended_command}) to {$subcommand_purpose}
             commandline --current-buffer -- {$recommended_command}
-
             _awabbre_internal_dependencies_revert-paths # unload `format`
             return 1
     end
