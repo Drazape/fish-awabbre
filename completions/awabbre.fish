@@ -8,7 +8,7 @@ begin
     $common_complete
     single-switch --short-option=h --long-option=help --description='Reference manuals' \
         --condition='set --local -- unbase (__fish_print_cmd_args_without_options)[2..3]
-                 if test (count {$unbase}) -eq 0 || test "$unbase[1]" = add
+                 if ! count {$unbase} >/dev/null || test "$unbase[1]" = add
                      return 0
                  end
                  return 1'

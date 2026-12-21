@@ -1,6 +1,6 @@
 function _awabbre_internal_helpText-linker --description='Linker for fish-awabbre itself' --argument-names={type,name}
     set --local -- baseURL https://drazape.github.io/fish-awabbre
-    if test (count {$argv}) -eq 0
+    if ! count {$argv} >/dev/null
         echo -- {$baseURL}/
         return
     end

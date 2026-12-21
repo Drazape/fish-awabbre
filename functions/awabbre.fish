@@ -79,11 +79,11 @@ function awabbre --description='Context-aware argument abbreviations manager'
                 return
             end
             set --query --local -- _flag_regex &&
-                test (count {$_flag_regex}) -eq 0 &&
+                ! count {$_flag_regex} >/dev/null &&
                 set --local -- _flag_regex sub-command
 
             if set --query --local -- _flag_value_regexp
-                test (count {$_flag_value_regexp}) -eq 0 &&
+                count {$_flag_value_regexp} >/dev/null ||
                     set -- _flag_value_regexp bases initials sub-command expansion cursor
                 for scope in {$_flag_value_regexp}
                     # instead of recursing through the list of scopes each time
@@ -139,7 +139,7 @@ function awabbre --description='Context-aware argument abbreviations manager'
                 set --query --local -- _flag_expansion &&
                     string match --quiet --invert {$regex_flag_scope_expansion} -- {$_flag_expansion} {$expansion} &&
                     continue
-                if test (count {$argv}) -gt 0
+                if count {$argv} >/dev/null
                     set --local -- index_count 1
                     set --local -- init_unmatched 0
                     for passed_init_match in {$argv}
@@ -175,7 +175,7 @@ function awabbre --description='Context-aware argument abbreviations manager'
 
             # main operation
             _awabbre_internal_identifier-data_gather-list
-            if test (count {$argv}) -eq 0
+            if ! count {$argv} >/dev/null
                 set --function -- identifiers_to_show {$identifiers}
             else
                 if ! _awabbre_internal_verify-arg_identifier-existence {$argv}
@@ -312,14 +312,14 @@ function awabbre --description='Context-aware argument abbreviations manager'
                 return 6
             end
             ### Set Cursor
-            set --query --local _flag_set_cursor && if test (count {$_flag_set_cursor}) -eq 0
+            set --query --local _flag_set_cursor && if ! count {$_flag_set_cursor} >/dev/null
                 set -- set_cursor --set-cursor
             else
                 set -- set_cursor --set-cursor={$_flag_set_cursor}
             end
             ### RegExp
             if set --query --local -- _flag_regex
-                test (count {$_flag_regex}) -eq 0 &&
+                ! count {$_flag_regex} >/dev/null &&
                     set -- _flag_regex sub-command
                 contains -- sub-command {$_flag_regex} &&
                     set --function -- regex_subcommand
@@ -394,7 +394,7 @@ function awabbre --description='Context-aware argument abbreviations manager'
             end
             if set --query --local -- _flag_set_cursor
                 set --function -- explicit_cursor_value {$_flag_set_cursor}
-                test (count {$explicit_cursor_value}) -eq 0 &&
+                count {$explicit_cursor_value} >/dev/null ||
                     set --function -- explicit_cursor_value '%'
             end
             function {$identifier} --argument-names=subcommand --inherit-variable={explicit_cursor_value,expansion,initial_args,regex_initials,_flag_{base,unprefix,regard_flags,expander}}
