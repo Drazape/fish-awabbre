@@ -3,7 +3,7 @@ function awabbre-pkgs --description='Package repository helper'
     switch {$argv[1]}
         case select
             _awabbre_internal_dependencies_load-plugins # preloading for all upcoming `awabbre` invocations
-            test (count {$subcommand_args}) -eq 0 &&
+            count {$subcommand_args} >/dev/null ||
                 deps_loaded_from_helper= emit awabbre-pkgs
             for repo_func in (functions --all | string match --entire --regex -- ^_awabbre_pkg_"$(string join -- _ {$subcommand_args})")
                 _awabbre-pkgs_register {$repo_func}
