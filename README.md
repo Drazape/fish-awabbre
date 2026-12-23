@@ -80,7 +80,8 @@ awabbre add --base=eza -- --long{,\ --group}
 	Next, the `--long` flag is added alongside, which, upon a *Space*, “expands.”
 	The expansion in question appends the flag `--group` to it.
 	The command is showcased a 2nd time, but this time, the command has `run0` prefixed to it; the expansion is still shown to work the same way.
-](https://github.com/user-attachments/assets/bda2680d-980f-4834-ba41-a9086aa3afad)
+](https://github.com/user-attachments/assets/5999a305-9724-4078-8491-550c86fa16ed)
+
 ## Clarity
 These are examples of some cosmetic abbreviations that accomplish the following experience enhancements:
 - Provide clarity by revealing the more verbose form.
