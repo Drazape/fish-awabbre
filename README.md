@@ -66,7 +66,7 @@ awabbre add --unprefix --set-cursor --base=run0 nh os switch{,' % --bypass-root-
 	The Unprefix flag paired with `run0` as the *Base Command* showcasing a lack of special treatment for `run0`.
 	First `nh os switch ` is typed in to showcase that the command doesn't expand without `run0`.
 	Next, it is typed out again with `run0` prefixed, and it expands by appending `--bypass-root-check` to the command, with the cursor before the flag.
-](https://github.com/user-attachments/assets/a944f937-9803-4572-86d4-31b6eefd25e8)
+](https://github.com/user-attachments/assets/51db9e8c-146f-44dc-af85-02ade1786263)
 
 ### A combination of switches
 ```fish
