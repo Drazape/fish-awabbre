@@ -112,7 +112,8 @@ awabbre add --base=jj ci commit
 	Two sub-commands are typed in, and are expanded as follows:
 	The short-hand `ci` expands to the full `commit`,
 	and similarly, `b` to `bookmark`.
-](https://github.com/user-attachments/assets/af0e2f6a-1ce3-4f3f-b9c1-242bca0e9471)
+](https://github.com/user-attachments/assets/df00034d-73f8-4f86-809b-08b7dd26db06)
+
 <!--
 --- While the following information can be better visually parsed with the use of `→`, the whole purpose of alt text is conveying information of the GIF for the visually-impaired readers.
 --- As per the [Google Documentation Style Guide](https://developers.google.com/style/accessibility#general-dos-and-donts), the information should convey the full meaning without any use of “puntuation marks” (the Right Arrow symbol)
