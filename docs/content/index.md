@@ -14,7 +14,7 @@ description: Home Page
 	`rebase` remains as-is, unabbreviated.
 	Similarly, the short flag with a value: `-r@` expands to the long flag `--revisions=@`.
 	Lastly, the short flag `-o` expands into the long variant: `--onto=` (before the value: `@--`).
-](https://github.com/user-attachments/assets/e0ce20db-37ce-400e-aaba-d2983aa8c5ac)
+](https://github.com/user-attachments/assets/248ea7b1-cd23-4921-a2c9-a56addf4b099)
 <!-- While the following information can be better visually parsed with the use of `→`, the whole purpose of alt text is conveying information of the GIF for the visually-impaired readers.
 ---- As per the [Google Documentation Style Guide](https://developers.google.com/style/accessibility#general-dos-and-donts), the information should convey the full meaning without any use of “puntuation marks” (the Right Arrow symbol)
 -->
