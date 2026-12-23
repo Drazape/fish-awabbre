@@ -146,7 +146,7 @@ see [Erasing filtered awabbres](https://drazape.github.io/fish-awabbre/Guides/Us
 	First, the command `deploy now` is typed out, which is “expanded” to `deploy maybe Friday`.
 	Next, the command `teams meeting join` is typed out, and the flags `--mute-all --camera-off` are appended.
 	Lastly, the command `dd if=/dev/disk/by-id/usb* of=Arch.iso` is initially typed out, and the last token is “expanded” from `of=Arch.iso` to `of=NixOS.iso`.
-](https://github.com/user-attachments/assets/93b94e7c-e0b3-4517-a05f-dbf7d76efc9b)
+](https://github.com/user-attachments/assets/48c01117-e801-4c8c-94eb-9025bdd8ff00)
 
 # Usage
 
