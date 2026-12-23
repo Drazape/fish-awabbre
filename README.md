@@ -99,7 +99,7 @@ awabbre add --base=eza -- -l --long
 	The *Base Command* `ls` is typed out, which is expanded using regular abbreviations.
 	 Next, the short flag `-l` is added alongside, which upon a *Space*, expands into the long flag variant of the flag: `--long`.
 	 The command is showcased a 2nd time, but this time, the command has `run0` prefixed to it; the expansion is still shown to work the same way.
-](https://github.com/user-attachments/assets/97a9b831-2cb5-4f44-a245-6ff01b217e41)
+](https://github.com/user-attachments/assets/a4f59056-7338-4d68-a614-2c0227c7ece8)
 
 #### Jujutsu: *Sub-Command* aliases
 Provides visual feedback that the sub-command inputted is correct!
