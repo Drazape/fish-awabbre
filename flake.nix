@@ -78,6 +78,14 @@
 
 							meta = {
 								description = "Fish: context-aware abbreviation plugin";
+								longDescription = ''
+                  Fish plugin for context-aware argument abbreviations.
+
+                  The following user facing functions are included:
+                  - `awabbre`: generate such abbreviations.
+                  - `awabbre-pkgs`: use a loader to activate installed awabbre packages.
+                '';
+
 								homepage = "https://github.com/Drazape/fish-awabbre";
 								license = lib.licenses.mit;
 								platforms = lib.platforms.linux;
