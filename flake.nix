@@ -76,20 +76,23 @@
                 	'/dev/null # shell-startup directories' ${inputs'.fish-decorate.packages.default}/share/fish/vendor_conf.d
               '';
 
-							meta = {
-								description = "Fish: context-aware abbreviation plugin";
-								longDescription = ''
-                  Fish plugin for context-aware argument abbreviations.
+							meta =
+								lib.fixedPoints.fix (self: {
+										description = "Fish: context-aware abbreviation plugin";
+										longDescription = ''
+                      Fish plugin for context-aware argument abbreviations.
 
-                  The following user facing functions are included:
-                  - `awabbre`: generate such abbreviations.
-                  - `awabbre-pkgs`: use a loader to activate installed awabbre packages.
-                '';
-
-								homepage = "https://github.com/Drazape/fish-awabbre";
-								license = lib.licenses.mit;
-								platforms = lib.platforms.linux;
-							};
+                      The following user facing functions are included:
+                      - `awabbre`: generate such abbreviations.
+                      - `awabbre-pkgs`: use a loader to activate installed awabbre packages.
+                    '';
+										branch = "main";
+										homepage = "https://github.com/Drazape/fish-awabbre";
+										changelog = self.homepage + "/releases";
+										license = lib.licenses.mit;
+										sourceProvenance = [lib.sourceTypes.fromSource];
+										platforms = lib.platforms.linux;
+									});
 						};
 				};
 				devShells.default = pkgs.mkShellNoCC {FISH_NIXPKG = self'.packages.default;}; # use with fish-nixenv
