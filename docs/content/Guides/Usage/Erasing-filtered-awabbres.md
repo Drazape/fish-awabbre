@@ -13,7 +13,7 @@ awabbre erase (awabbre list <filter>)
 !!! bug "Unknown function"
     Unlike most Fish programs, `awabbre` is made to have reproducible and automatic dependency management in Nix environments.  
     This niche case is [not supported in Fish][unknown-function-bug] versions earlier than [4.10.0](https://github.com/fish-shell/fish-shell/releases/tag/4.10.0 "GitHub release").  
-    Trying this command in unsupported versions would result an error, that claims that it didn't find the function `awabbre`.
+    Attempting this command in unsupported versions results in an error—one that claims to not find the function `awabbre`.
 
     [unknown-function-bug]: https://github.com/fish-shell/fish-shell/issues/12996 "Fish bug tracker: error passing output between functions mutating the function path"
 
