@@ -10,11 +10,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797924052,
-        "narHash": "sha256-bj9TJZh0M2GJzEDkvQHUZzRBdqpY+rUTpOQwQepz3Zs=",
+        "lastModified": 1798110277,
+        "narHash": "sha256-SzuBWXNBqXFu9fSa+BVC6avVRd+P2+Qd6+5afTSNqwU=",
         "owner": "Drazape",
         "repo": "fish-decorate",
-        "rev": "00b416d6dab3880fab2ef050cb7e1c9c04a2d089",
+        "rev": "c84bbb2e3962195ca4cd2157d8884c13f9e0ec4e",
         "type": "github"
       },
       "original": {
@@ -45,11 +45,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1797460341,
-        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "lastModified": 1798133650,
+        "narHash": "sha256-2rvXFYkA23euPm2t5DRYd3QPDFRqZ29gRciOCJCUpuU=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "rev": "cdaea047fcab9e534ffff5011e32872ec500665d",
         "type": "github"
       },
       "original": {
