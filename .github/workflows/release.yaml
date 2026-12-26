@@ -17,7 +17,6 @@ jobs:
 
   tag:
     name: Tag Version
-    needs: [build]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -45,7 +44,7 @@ jobs:
 
   release:
     name: Release
-    needs: [tag]
+    needs: [build, tag]
     if: needs.tag.outputs.tag != ''
     runs-on: ubuntu-latest
     permissions:
