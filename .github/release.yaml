@@ -5,6 +5,9 @@ changelog:
     authors:
       - "dependabot[bot]"
   categories:
+    - title: 📌 summary
+    - labels:
+      - version
     - title: ⚠️ Breaking Changes
       labels:
         - breaking
