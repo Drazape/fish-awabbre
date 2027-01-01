@@ -5,7 +5,7 @@ site_description = "Documentation for the Fish context-aware abbreviation utilit
 site_author = "Drazape"
 site_url = "https://drazape.github.io/fish-awabbre/"
 copyright = """
-  Copyright &copy; 2026 Drazape –
+  Copyright &copy; 2026-2027 Drazape –
   <a href="#__consent">Change cookie settings</a>
 """
 docs_dir = "./content/"
