@@ -2,7 +2,8 @@ function awabbre-pkgs --description='Package repository helper'
     set --local -- subcommand_args {$argv[2..]}
     switch {$argv[1]}
         case select
-            _awabbre_internal_dependencies_load-plugins # preloading for all upcoming `awabbre` invocations
+            set --local -- fish_function_path {$fish_function_path}
+            _awabbre_internal_load-deps # preloading for all upcoming `awabbre` invocations
             count {$subcommand_args} >/dev/null ||
                 deps_loaded_from_helper= emit awabbre-pkgs
             for repo_func in (functions --all | string match --entire --regex -- ^_awabbre_pkg_"$(string join -- _ {$subcommand_args})")
@@ -10,14 +11,14 @@ function awabbre-pkgs --description='Package repository helper'
                 test {$status} -lt 2 &&
                     deps_loaded_from_helper= $repo_func
             end
-            _awabbre_internal_dependencies_revert-paths
         case lazybind
             _awabbre_internal_default-prefix
 
             set --local -- escaped_masked_commands (string escape --style=script -- {$subcommand_args})
             bind space expand-abbr '_awabbre-pkgs_lazybind_load '"$escaped_masked_commands"
         case \*
-            _awabbre_internal_dependencies_load-plugins # load `format`
+            set --local -- fish_function_path {$fish_function_path}
+            _awabbre_internal_load-deps # load `format`
             set --local -- print echo -- (format text dim (status function)(format text color white ':'))
 
             # print error
@@ -38,7 +39,6 @@ function awabbre-pkgs --description='Package repository helper'
             set --local -- recommended_command (status current-function)\ {$subcommand_suggestion}
             $print (format text color yellow 'TIP:') run (format background black --bright {$recommended_command}) to {$subcommand_purpose}
             commandline --current-buffer -- {$recommended_command}
-            _awabbre_internal_dependencies_revert-paths # unload `format`
             return 1
     end
 end
