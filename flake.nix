@@ -46,7 +46,9 @@
 				lib,
 				system,
 				...
-			}: {
+			}: (let
+				pkgName = "fish-awabbre";
+			in {
 				treefmt.config = {
 					projectRootFile = "flake.nix";
 					programs =
@@ -62,10 +64,8 @@
 						]
 						(_formatter: {enable = true;});
 				};
-				overlayAttrs.fish-awabbre = config.packages.default;
-				packages = let
-					pkgName = "fish-awabbre";
-				in {
+				overlayAttrs.${pkgName} = config.packages.default;
+				packages = {
 					${pkgName} = self'.packages.default;
 					default =
 						pkgs.stdenvNoCC.mkDerivation {
@@ -92,7 +92,7 @@
                       - `awabbre-pkgs`: use a loader to activate installed awabbre packages.
                     '';
 										branch = "main";
-										homepage = "https://github.com/Drazape/fish-awabbre";
+										homepage = "https://github.com/Drazape/${pkgName}";
 										changelog = self.homepage + "/releases";
 										license = lib.licenses.mit;
 										sourceProvenance = [lib.sourceTypes.fromSource];
@@ -101,6 +101,6 @@
 						};
 				};
 				devShells.default = pkgs.mkShellNoCC {FISH_NIXPKG = self'.packages.default;}; # use with fish-nixenv
-			};
+			});
 		};
 }
