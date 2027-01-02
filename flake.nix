@@ -40,7 +40,6 @@
 			];
 			perSystem = {
 				config,
-				self',
 				inputs',
 				pkgs,
 				lib,
@@ -66,7 +65,7 @@
 				};
 				overlayAttrs.${pkgName} = config.packages.default;
 				packages = {
-					${pkgName} = self'.packages.default;
+					${pkgName} = config.packages.default;
 					default =
 						pkgs.stdenvNoCC.mkDerivation {
 							name = pkgName;
@@ -100,7 +99,7 @@
 									});
 						};
 				};
-				devShells.default = pkgs.mkShellNoCC {FISH_NIXPKG = self'.packages.default;}; # use with fish-nixenv
+				devShells.default = pkgs.mkShellNoCC {FISH_NIXPKG = config.packages.default;}; # use with fish-nixenv
 			});
 		};
 }
