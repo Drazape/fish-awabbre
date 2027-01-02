@@ -65,14 +65,18 @@ A NixOS module with convenient configuration options is planned. For now, only a
 	};
 }
 ```
-```nix {hl_lines="5" title="Module with the Fish configuration"}
+```nix {hl_lines="6" title="Module with the Fish configuration"}
 { inputs, pkgs, …, ... }: {
 	…
+	nixpkgs.overlays = [
+		inputs.fish-awabbre.overlays.default
+	];
+
 	environment.systemPackages = [
 		…
-		inputs.fish-awabbre.packages."${pkgs.stdenv.hostPlatform.system}".default
+		pkgs.fish-awabbre
 		…
-	]
+	];
 	…
 };
 ```
